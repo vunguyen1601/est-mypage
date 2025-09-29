@@ -10,7 +10,23 @@ import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import MyPage from "./pages/MyPage";
 import MyPageMenu from "./pages/MyPageMenu";
-import Placeholder from "./pages/Placeholder";
+import Forgot from "./pages/Forgot";
+import Register from "./pages/Register";
+import EmailSent from "./pages/EmailSent";
+import MemberCard from "./pages/MemberCard";
+import Profile from "./pages/Profile";
+import ProfileEdit from "./pages/ProfileEdit";
+import ProfileDone from "./pages/ProfileDone";
+import ReserveSelect from "./pages/ReserveSelect";
+import ReserveSelectPurchase from "./pages/ReserveSelectPurchase";
+import ReserveForm from "./pages/ReserveForm";
+import ReserveConfirm from "./pages/ReserveConfirm";
+import ReserveDone from "./pages/ReserveDone";
+import ReserveCurrent from "./pages/ReserveCurrent";
+import ReserveCancelled from "./pages/ReserveCancelled";
+import Metrics from "./pages/Metrics";
+import Reservations from "./pages/Reservations";
+import ReservationsDetail from "./pages/ReservationsDetail";
 import { Navigate } from "react-router-dom";
 
 const queryClient = new QueryClient();
@@ -25,28 +41,28 @@ const App = () => (
           <Route path="/" element={<Navigate to="/login" replace />} />
 
           <Route path="/login" element={<Login />} />
-          <Route path="/forgot" element={<Placeholder title="パスワード再設定" />} />
-          <Route path="/register" element={<Placeholder title="新規会員登録" />} />
-          <Route path="/email-sent" element={<Placeholder title="メール送信" />} />
+          <Route path="/forgot" element={<Forgot />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/email-sent" element={<EmailSent />} />
 
           <Route path="/mypage" element={<MyPage />} />
           <Route path="/mypage/menu" element={<MyPageMenu />} />
-          <Route path="/member-card" element={<Placeholder title="電子会員証" />} />
-          <Route path="/profile" element={<Placeholder title="お客様情報" />} />
-          <Route path="/profile/edit" element={<Placeholder title="お客様情報変更" />} />
-          <Route path="/profile/done" element={<Placeholder title="変更完了" />} />
+          <Route path="/member-card" element={<MemberCard />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/profile/edit" element={<ProfileEdit />} />
+          <Route path="/profile/done" element={<ProfileDone />} />
 
-          <Route path="/reserve/select" element={<Placeholder title="ご予約可能コース" />} />
-          <Route path="/reserve/select-purchase" element={<Placeholder title="購入物販" />} />
-          <Route path="/reserve/form" element={<Placeholder title="予約フォーム" />} />
-          <Route path="/reserve/confirm" element={<Placeholder title="予約確認" />} />
-          <Route path="/reserve/done" element={<Placeholder title="予約完了" />} />
-          <Route path="/reserve/current" element={<Placeholder title="現在のご予約" />} />
-          <Route path="/reserve/cancelled" element={<Placeholder title="予約キャンセル" />} />
+          <Route path="/reserve/select" element={<ReserveSelect />} />
+          <Route path="/reserve/select-purchase" element={<ReserveSelectPurchase />} />
+          <Route path="/reserve/form" element={<ReserveForm />} />
+          <Route path="/reserve/confirm" element={<ReserveConfirm />} />
+          <Route path="/reserve/done" element={<ReserveDone />} />
+          <Route path="/reserve/current" element={<ReserveCurrent />} />
+          <Route path="/reserve/cancelled" element={<ReserveCancelled />} />
 
-          <Route path="/metrics" element={<Placeholder title="メトリクス" />} />
-          <Route path="/reservations" element={<Placeholder title="予約履歴" />} />
-          <Route path="/reservations/:id" element={<Placeholder title="予約詳細" />} />
+          <Route path="/metrics" element={<Metrics />} />
+          <Route path="/reservations" element={<Reservations />} />
+          <Route path="/reservations/:id" element={<ReservationsDetail />} />
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
