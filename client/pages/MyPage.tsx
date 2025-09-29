@@ -7,7 +7,7 @@ export default function MyPage() {
   const store = AppData.store;
   return (
     <Shell>
-      <div className="space-y-6">
+      <div className="space-y-5">
         <div className="flex items-center justify-between">
           <Link to="/reserve/select" className="flex-1 h-14 bg-primary text-white rounded-none flex items-center justify-center mr-3">予約する</Link>
           <Link to="/reservations" className="flex-1 h-14 bg-primary text-white rounded-none flex items-center justify-center">予約履歴</Link>
