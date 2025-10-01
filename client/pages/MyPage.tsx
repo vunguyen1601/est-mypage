@@ -31,7 +31,16 @@ export default function MyPage() {
         <section className="space-y-3">
           <RadarCard mock={AppData} title={`エルセーヌメソッド（${AppData.metricsLatest?.date || ""}）`} />
           <a href="/metrics" className="w-full h-12 bg-neutral-200 text-neutral-800 rounded-none flex items-center justify-center">保存変化グ��フを見る</a>
-          <div className="w-full h-24 border border-dashed border-neutral-300 flex items-center justify-center text-neutral-400">BANNER</div>
+          <a href="#" className="block">
+            <div className="w-full aspect-video overflow-hidden">
+              <img
+                src="https://bizweb.dktcdn.net/thumb/grande/100/492/521/themes/917689/assets/slider_1.jpg?1753858437952"
+                alt="キャンペーンバナー"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </a>
         </section>
       </div>
     </Shell>
