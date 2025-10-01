@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { Shell } from "@/components/Shell";
 import RadarCard from "@/components/RadarCard";
 import { AppData } from "@/data/appData";
@@ -10,8 +9,8 @@ export default function MyPage() {
     <Shell>
       <div className="space-y-5">
         <div className="flex items-center justify-between">
-          <Link to="/reserve/select" className="flex-1 h-14 bg-primary text-white rounded-none flex items-center justify-center mr-3">予約する</Link>
-          <Link to="/reservations" className="flex-1 h-14 bg-primary text-white rounded-none flex items-center justify-center">予約履歴</Link>
+          <a href="/reserve/select" className="flex-1 h-14 bg-primary text-white rounded-none flex items-center justify-center mr-3">予約する</a>
+          <a href="/reservations" className="flex-1 h-14 bg-primary text-white rounded-none flex items-center justify-center">予約履歴</a>
         </div>
 
         <section className="border border-primary p-4">
@@ -26,12 +25,12 @@ export default function MyPage() {
             <div className="text-neutral-500">電話</div>
             <div className="font-semibold">{store.phone}</div>
           </div>
-          <Link to="/mypage/menu" className="mt-4 w-full h-12 bg-neutral-200 text-neutral-800 rounded-none flex items-center justify-center">変更またはキャンセル</Link>
+          <a href="/mypage/menu" className="mt-4 w-full h-12 bg-neutral-200 text-neutral-800 rounded-none flex items-center justify-center">変更またはキャンセル</a>
         </section>
 
         <section className="space-y-3">
           <RadarCard mock={AppData} title={`エルセーヌメソッド（${AppData.metricsLatest?.date || ""}）`} />
-          <Link to="/metrics" className="w-full h-12 bg-neutral-200 text-neutral-800 rounded-none flex items-center justify-center">保存変化グラフを見る</Link>
+          <a href="/metrics" className="w-full h-12 bg-neutral-200 text-neutral-800 rounded-none flex items-center justify-center">保存変化グ��フを見る</a>
           <div className="w-full h-24 border border-dashed border-neutral-300 flex items-center justify-center text-neutral-400">BANNER</div>
         </section>
       </div>

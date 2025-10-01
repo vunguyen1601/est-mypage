@@ -1,6 +1,5 @@
 import { Shell } from "@/components/Shell";
 import { AppData } from "@/data/appData";
-import { Link } from "react-router-dom";
 import { useState } from "react";
 import RadarCard from "@/components/RadarCard";
 
@@ -36,7 +35,7 @@ export default function Metrics() {
       <div className="mt-3 h-48 w-full border border-dashed border-neutral-300 flex items-center justify-center text-neutral-400">CHART</div>
       <div className="mt-3 h-20 w-full border border-dashed border-neutral-300 flex items-center justify-center text-neutral-400">BANNER</div>
       <div className="mt-3 flex justify-end">
-        <Link to="/member-card" className="h-8 px-3 bg-neutral-200 text-neutral-800 flex items-center">会員証</Link>
+        <a href="/member-card" className="h-8 px-3 bg-neutral-200 text-neutral-800 flex items-center">会員証</a>
       </div>
     </Shell>
   );
