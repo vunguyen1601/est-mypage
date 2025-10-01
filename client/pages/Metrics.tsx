@@ -33,7 +33,16 @@ export default function Metrics() {
       </div>
 
       <div className="mt-3 h-48 w-full border border-dashed border-neutral-300 flex items-center justify-center text-neutral-400">CHART</div>
-      <div className="mt-3 h-20 w-full border border-dashed border-neutral-300 flex items-center justify-center text-neutral-400">BANNER</div>
+      <a href="#" className="block mt-3">
+        <div className="w-full aspect-video overflow-hidden">
+          <img
+            src="https://bizweb.dktcdn.net/thumb/grande/100/492/521/themes/917689/assets/slider_1.jpg?1753858437952"
+            alt="キャンペーンバナー"
+            loading="lazy"
+            className="w-full h-full object-cover"
+          />
+        </div>
+      </a>
       <div className="mt-3 flex justify-end">
         <a href="/member-card" className="h-8 px-3 bg-neutral-200 text-neutral-800 flex items-center">会員証</a>
       </div>
