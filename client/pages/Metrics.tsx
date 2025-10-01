@@ -2,6 +2,7 @@ import { Shell } from "@/components/Shell";
 import { AppData } from "@/data/appData";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import RadarCard from "@/components/RadarCard";
 
 export default function Metrics() {
   const [metric, setMetric] = useState(AppData.metricsTimeseries.options[0]);
@@ -9,19 +10,17 @@ export default function Metrics() {
   const [scale, setScale] = useState("auto");
   return (
     <Shell>
-      <section className="border border-primary">
-        <div className="bg-primary text-white h-11 flex items-center px-4">{AppData.metricsLatest.date}</div>
-        <div className="p-4 space-y-3">
-          <div className="w-full aspect-square border border-dashed border-neutral-300 flex items-center justify-center text-neutral-400">RADAR</div>
-          <table className="w-full text-sm border border-neutral-200">
-            <tbody>
-              {AppData.metricsLatest.table.map((row)=> (
-                <tr key={row.label} className="border-t"><td className="w-1/2 bg-neutral-50 px-3 py-2">{row.label}</td><td className="px-3 py-2">{row.value}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <RadarCard mock={AppData} title={`最新計測（${AppData.metricsLatest?.date || ""}）`} />
+
+      <div className="mt-4">
+        <table className="w-full text-sm border border-neutral-200">
+          <tbody>
+            {AppData.metricsLatest.table.map((row)=> (
+              <tr key={row.label} className="border-t"><td className="w-1/2 bg-neutral-50 px-3 py-2">{row.label}</td><td className="px-3 py-2">{row.value}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <div className="mt-4 flex gap-2 text-sm">
         <select value={metric} onChange={(e)=>setMetric(e.target.value)} className="flex-1 h-10 px-2 border border-neutral-300">

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Shell } from "@/components/Shell";
+import RadarCard from "@/components/RadarCard";
 import { AppData } from "@/data/appData";
 
 export default function MyPage() {
@@ -29,13 +30,8 @@ export default function MyPage() {
         </section>
 
         <section className="space-y-3">
-          <div className="border border-primary">
-            <div className="bg-primary text-white h-11 flex items-center px-4">エルセーヌメソッド</div>
-            <div className="p-4">
-              <div className="w-full aspect-square border border-dashed border-neutral-300 flex items-center justify-center text-neutral-400">RADAR</div>
-              <Link to="/metrics" className="mt-4 w-full h-12 bg-neutral-200 text-neutral-800 rounded-none flex items-center justify-center">保存変化グラフを見る</Link>
-            </div>
-          </div>
+          <RadarCard mock={AppData} title={`エルセーヌメソッド（${AppData.metricsLatest?.date || ""}）`} />
+          <Link to="/metrics" className="w-full h-12 bg-neutral-200 text-neutral-800 rounded-none flex items-center justify-center">保存変化グラフを見る</Link>
           <div className="w-full h-24 border border-dashed border-neutral-300 flex items-center justify-center text-neutral-400">BANNER</div>
         </section>
       </div>
