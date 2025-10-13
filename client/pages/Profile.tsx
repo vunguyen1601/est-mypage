@@ -56,15 +56,17 @@ export default function Profile() {
             </div>
           ))}
         </section>
-        <section className="space-y-3">
-          <h2 className="font-semibold">直近来店履歴（最大5件）</h2>
-          <div className="border border-neutral-200 divide-y">
-            {state.mock.visitsRecent.slice(0, 5).map((v) => (
-              <div key={v.id} className="px-4 py-3">
-                <div className="text-sm">{v.date}</div>
-                <div className="text-sm text-neutral-500">{v.store} / {v.course}</div>
-              </div>
-            ))}
+        <section>
+          <div className="max-w-[420px] mx-auto my-4">
+            <div className="bg-[#E91E63] text-white h-11 flex items-center px-4 text-[15px] font-semibold">直近来店履歴（最大5件）</div>
+            <div className="border border-[#E91E63] bg-white p-4 space-y-2">
+              {state.mock.visitsRecent.slice(0, 5).map((v) => (
+                <div key={v.id} className="text-sm leading-relaxed">
+                  <div className="text-[#444]">{v.date}</div>
+                  <div className="text-[#555]">{v.store} / {v.course}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
         <a href="/profile/edit" className="w-full h-14 bg-neutral-200 text-neutral-800 flex items-center justify-center">変更</a>

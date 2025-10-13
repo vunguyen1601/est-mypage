@@ -25,7 +25,7 @@ export const AppData = {
     { id: "course-3", label: "痩身スペシャル 90分" }
   ],
   contracts: [
-    { id: "ctr-1", title: "痩身12回コース", status: "有効" },
+    { id: "ctr-1", title: "痩身12��コース", status: "有効" },
     { id: "ctr-2", title: "フェイシャル体験", status: "完了" }
   ],
   purchases: [
@@ -35,7 +35,9 @@ export const AppData = {
   visitsRecent: [
     { id: "v-1", date: "2025-09-25", store: "新宿店", course: "ボディコース 60分" },
     { id: "v-2", date: "2025-08-20", store: "渋谷店", course: "フェイシャル 45分" },
-    { id: "v-3", date: "2025-07-11", store: "新宿店", course: "痩身スペシャル 90分" }
+    { id: "v-3", date: "2025-07-11", store: "新宿店", course: "痩身スペシャル 90分" },
+    { id: "v-4", date: "2025-06-15", store: "池袋店", course: "リラックスボディ 60分" },
+    { id: "v-5", date: "2025-05-30", store: "銀座店", course: "フェイスケア 45分" }
   ],
   metricsLatest: {
     date: "2025-09-25",
