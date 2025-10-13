@@ -32,8 +32,6 @@ export default function ReserveSelect() {
   return (
     <Shell>
       <div className="max-w-[420px] mx-auto space-y-5">
-        <div className="bg-[#E91E63] text-white h-11 flex items-center px-4 text-[15px] font-semibold">契約済みコース、購入済み物販</div>
-
         <section>
           <div className="bg-white border border-[#E91E63] p-4 space-y-3">
             <h2 className="font-semibold text-[15px] text-[#E91E63]">ご予約可能コース</h2>
@@ -48,6 +46,8 @@ export default function ReserveSelect() {
             <button onClick={()=>navigate('/reserve/form', { state: { course, courseLabel }})} className="w-full h-14 bg-neutral-200 text-neutral-800">予約する</button>
           </div>
         </section>
+
+        <div className="bg-[#E91E63] text-white h-11 flex items-center px-4 text-[15px] font-semibold">契約済みコース、購入済み物販</div>
 
         <section>
           <div className="flex border-b">
@@ -69,7 +69,7 @@ export default function ReserveSelect() {
                   <Badge status={c.status} />
                   <div className="text-[14px] leading-snug">
                     <div>{c.title}</div>
-                    <div className="text-neutral-500">契約日 {c.contractDate}　有効期限 {c.expire}</div>
+                    <div className="text-neutral-500">契約日 {c.contractDate}　有���期限 {c.expire}</div>
                     <div className="text-neutral-500">最終施術日時 {c.last}</div>
                   </div>
                 </div>
