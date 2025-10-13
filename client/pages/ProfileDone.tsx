@@ -14,6 +14,7 @@ export default function ProfileDone() {
         // keep existing
       }
     }
+    state.user.name = (state.user.name || "菅原��").replace(/\s|　/g, "");
     setUser({ ...state.user });
   }, []);
 
