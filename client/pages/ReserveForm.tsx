@@ -1,13 +1,14 @@
 import { Shell } from "@/components/Shell";
 import { AppData } from "@/data/appData";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 import { useState } from "react";
 
 export default function ReserveForm() {
   const navigate = useNavigate();
   const location = useLocation() as any;
   const initialCourseId = location.state?.course;
-  const selectedCourse = AppData.coursesSelectable.find(c=>c.id===initialCourseId)?.label || AppData.currentReservation.course;
+  const courseLabel = location.state?.courseLabel;
+  const selectedCourse = courseLabel || AppData.coursesSelectable.find(c=>c.id===initialCourseId)?.label || AppData.currentReservation.course;
   const [form, setForm] = useState({
     menu: selectedCourse,
     store: AppData.store.name,
@@ -27,35 +28,42 @@ export default function ReserveForm() {
   };
   return (
     <Shell>
-      <section className="border border-primary">
-        <div className="bg-primary text-white h-11 flex items-center px-4">会員様予約の流れ</div>
-        <div className="p-4 space-y-2 text-sm">
-          <div className="flex items-center justify-between"><span className="text-neutral-500">予約メニュー</span><span className="font-medium">{form.menu}</span></div>
-          <div className="flex items-center justify-between"><span className="text-neutral-500">店舗</span><span className="font-medium">{form.store}</span></div>
-        </div>
-      </section>
+      <div className="max-w-[420px] mx-auto space-y-4">
+        <div className="bg-[#E91E63] text-white h-11 flex items-center px-4 text-[15px] font-semibold">ご予約フォーム</div>
 
-      <form onSubmit={onSubmit} className="space-y-4 mt-4">
-        {[1,2,3].map((i)=> (
-          <div key={i} className="border border-neutral-200 p-4 space-y-2">
-            <div className="font-semibold">第{i}希望{i===1 && "(必須)"}</div>
-            <input type="date" value={(form as any)[`pref${i}_date`]} onChange={set(`pref${i}_date` as any)} className="w-full h-14 px-4 border border-neutral-300" />
-            <select value={(form as any)[`pref${i}_time`]} onChange={set(`pref${i}_time` as any)} className="w-full h-14 px-4 border border-neutral-300">
-              <option value="">時間帯を選択</option>
-              {['午前(10-12)','午後(12-16)','夕方(16-18)'].map(t=> <option key={t} value={t}>{t}</option>)}
-            </select>
+        <section className="bg-white border border-neutral-200">
+          <div className="p-4 space-y-2 text-sm">
+            <div className="flex items-center justify-between"><span className="text-neutral-500">予約メニュー</span><span className="font-medium">{form.menu}</span></div>
+            <div className="flex items-center justify-between"><span className="text-neutral-500">店舗</span><span className="font-medium">{form.store}</span></div>
           </div>
-        ))}
-        <div>
-          <label className="block text-sm mb-1">ご��絡事項</label>
-          <textarea value={form.note} onChange={set('note' as any)} className="w-full min-h-[100px] p-4 border border-neutral-300" />
-        </div>
-        <button className="w-full h-12 bg-neutral-200 text-neutral-800">送信</button>
-      </form>
+        </section>
 
-      <div className="mt-4 p-4 bg-neutral-100 text-sm">
-        <div className="font-semibold">{AppData.store.phone}</div>
-        <div className="text-neutral-500">{AppData.store.name}</div>
+        <form onSubmit={onSubmit} className="space-y-4">
+          {[1,2,3].map((i)=> (
+            <div key={i} className="border border-neutral-200 p-4 space-y-2">
+              <div className="font-semibold">第{i}希望{i===1 && "(必須)"}</div>
+              <input type="date" value={(form as any)[`pref${i}_date`]} onChange={set(`pref${i}_date` as any)} className="w-full h-14 px-4 border border-neutral-300" />
+              <select value={(form as any)[`pref${i}_time`]} onChange={set(`pref${i}_time` as any)} className="w-full h-14 px-4 border border-neutral-300">
+                <option value="">時間帯を選択</option>
+                {['午前(10-12)','午後(12-16)','夕方(16-18)'].map(t=> <option key={t} value={t}>{t}</option>)}
+              </select>
+            </div>
+          ))}
+          <div>
+            <label className="block text-sm mb-1">ご連絡事項</label>
+            <textarea value={form.note} onChange={set('note' as any)} className="w-full min-h-[100px] p-4 border border-neutral-300" />
+          </div>
+
+          <div className="p-4 bg-neutral-100 text-sm">
+            <div className="font-semibold">電話番号: XXX-XXXX-XXXX</div>
+            <div className="text-neutral-500">店舗名: イオン仙台店</div>
+          </div>
+
+          <div className="flex gap-3">
+            <Link to="/reserve/select" className="flex-1 h-14 bg-neutral-200 text-neutral-800 flex items-center justify-center">戻る</Link>
+            <button type="submit" className="flex-1 h-14 bg-[#E91E63] text-white">送信</button>
+          </div>
+        </form>
       </div>
     </Shell>
   );
