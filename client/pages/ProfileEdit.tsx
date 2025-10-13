@@ -26,7 +26,7 @@ export default function ProfileEdit() {
       }
     } else {
       state.user = {
-        name: state.mock?.user?.name || "菅原　崇",
+        name: state.mock?.user?.name || "菅原崇",
         furigana: state.mock?.user?.furigana || "すがわら　たかし",
         postal: state.mock?.user?.postal || "〒152-0035",
         prefecture: state.mock?.user?.prefecture || "東京都",
@@ -38,6 +38,7 @@ export default function ProfileEdit() {
         password: state.mock?.user?.password || "********",
       };
     }
+    state.user.name = (state.user.name || "菅原崇").replace(/\s|　/g, "");
     setForm({ ...state.user });
   }, []);
 
@@ -59,7 +60,7 @@ export default function ProfileEdit() {
       <div className="bg-primary text-white h-11 flex items-center px-4">お客様情報変更</div>
       <form onSubmit={onSave} className="space-y-4 mt-4">
         <Field label="氏名" value={form.name} onChange={set("name")} />
-        <Field label="氏名(ふ���がな)" value={form.furigana} onChange={set("furigana")} />
+        <Field label="氏名(ふりがな)" value={form.furigana} onChange={set("furigana")} />
         <Field label="郵便番号" value={form.postal} onChange={set("postal")} />
         <SelectField label="都道府県" value={form.prefecture} onChange={set("prefecture")} options={PREFECTURES} />
         <Field label="住所(市区番地等)" value={form.address1} onChange={set("address1")} />
@@ -71,7 +72,7 @@ export default function ProfileEdit() {
 
         <div className="bg-neutral-100 text-neutral-600 text-sm p-4 whitespace-pre-line">
           {`住所、電話番号、メールアドレス、郵送DM送信可否、パスワードの変更ができます。
-氏名やその他情報を変更ご希望の場合、カスタマーセンターまでご連絡ください。
+氏名やその他情報を変更��希望の場合、カスタマーセンターまでご連絡ください。
 0120-000-000`}
         </div>
 
