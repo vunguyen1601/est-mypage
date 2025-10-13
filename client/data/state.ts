@@ -38,7 +38,7 @@ export const state: {
   },
   mock: {
     user: {
-      name: AppData.user?.name || "菅原　崇",
+      name: "菅原崇",
       furigana: (AppData.user as any)?.furigana || "すがわら　たかし",
       postal: AppData.user?.zip || "〒152-0035",
       prefecture: AppData.user?.prefecture || "東京都",
