@@ -69,7 +69,7 @@ export default function ReserveSelect() {
                   <Badge status={c.status} />
                   <div className="text-[14px] leading-snug">
                     <div>{c.title}</div>
-                    <div className="text-neutral-500">契約日 {c.contractDate}　有���期限 {c.expire}</div>
+                    <div className="text-neutral-500">契約日 {c.contractDate}　有効期限 {c.expire}</div>
                     <div className="text-neutral-500">最終施術日時 {c.last}</div>
                   </div>
                 </div>
