@@ -15,7 +15,7 @@ export default function Profile() {
       }
     } else {
       state.user = {
-        name: state.mock?.user?.name || "菅原　崇",
+        name: state.mock?.user?.name || "菅原崇",
         furigana: state.mock?.user?.furigana || "すがわら　たかし",
         postal: state.mock?.user?.postal || "〒152-0035",
         prefecture: state.mock?.user?.prefecture || "東京都",
@@ -27,6 +27,7 @@ export default function Profile() {
         password: state.mock?.user?.password || "********",
       };
     }
+    state.user.name = (state.user.name || "菅原崇").replace(/\s|　/g, "");
     setUser({ ...state.user });
   }, []);
 
