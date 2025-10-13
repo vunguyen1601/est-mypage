@@ -30,7 +30,7 @@ export default function ProfileEdit() {
         furigana: state.mock?.user?.furigana || "すがわら　たかし",
         postal: state.mock?.user?.postal || "〒152-0035",
         prefecture: state.mock?.user?.prefecture || "東京都",
-        address1: state.mock?.user?.address1 || "目黒区自由が丘3-6-15",
+        address1: state.mock?.user?.address1 || "目黒区���由が丘3-6-15",
         address2: state.mock?.user?.address2 || "マンション 1005",
         phone: state.mock?.user?.phone || "090-2632-0400",
         email: state.mock?.user?.email || "takashi@3rtech.jp",
@@ -70,13 +70,14 @@ export default function ProfileEdit() {
         <SelectField label="郵送DM" value={form.postDM} onChange={set("postDM")} options={["有効", "無効"]} />
         <Field label="パスワード" type="password" value={form.password} onChange={set("password")} />
 
-        <div className="bg-neutral-100 text-neutral-600 text-sm p-4 whitespace-pre-line">
-          {`住所、電話番号、メールアドレス、郵送DM送信可否、パスワードの変更ができます。
-氏名やその他情報を変更��希望の場合、カスタマーセンターまでご連絡ください。
-0120-000-000`}
+        <div className="bg-neutral-100 text-neutral-600 text-sm p-4">
+          <p>住所、電話番号、メールアドレス、郵送DM送信可否、パスワードの変更ができます。 </p>
+          <p><br /></p>
+          <p>氏名やその他情報を変更ご希望の希望の場合、カスタマーセンターまでご連絡ください。 </p>
+          <p>0120-000-000</p>
         </div>
 
-        <button type="submit" className="w-full h-14 bg-neutral-200 text-neutral-800 flex items-center justify-center">変更</button>
+        <button type="submit" className="mt-4 w-full h-14 bg-neutral-200 text-neutral-800 flex items-center justify-center">変更</button>
       </form>
     </Shell>
   );
