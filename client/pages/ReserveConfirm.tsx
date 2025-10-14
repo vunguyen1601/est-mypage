@@ -1,39 +1,65 @@
 import { Shell } from "@/components/Shell";
 import { useLocation, useNavigate, Link } from "react-router-dom";
+import { AppData } from "@/data/appData";
 
 export default function ReserveConfirm() {
   const navigate = useNavigate();
   const { state } = useLocation() as any;
   const s = state || {};
+  const menu = s.menu || AppData.currentReservation.course;
+  const storeName = s.store || AppData.store.name;
+  const pref1Date = s.pref1_date || "-";
+  const pref1Slot = s.pref1_time || "-";
+  const pref2Date = s.pref2_date || "-";
+  const pref2Slot = s.pref2_time || "-";
+  const pref3Date = s.pref3_date || "-";
+  const pref3Slot = s.pref3_time || "-";
+  const noteText = (s.note && String(s.note).length > 0) ? String(s.note) : "-";
   const onSubmit = () => navigate('/reserve/done', { state: s });
   return (
     <Shell>
       <div className="max-w-[420px] mx-auto space-y-4">
-        <div className="bg-[#E91E63] text-white h-11 flex items-center px-4 text-[15px] font-semibold">予約内容確認</div>
-        <table className="w-full text-sm border border-neutral-200">
-          <tbody>
-            {[
-              ['予約メニュー', s.menu],
-              ['店舗', s.store],
-              ['第1希望', `${s.pref1_date || '-'} ${s.pref1_time || ''}`],
-              ['第2希望', `${s.pref2_date || '-'} ${s.pref2_time || ''}`],
-              ['第3希望', `${s.pref3_date || '-'} ${s.pref3_time || ''}`],
-            ].map(([k,v]) => (
-              <tr key={k as string} className="border-t">
-                <td className="w-1/3 bg-neutral-50 px-3 py-2">{k}</td>
-                <td className="px-3 py-2">{v as any}</td>
-              </tr>
-            ))}
-            <tr className="border-t align-top">
-              <td className="w-1/3 bg-neutral-50 px-3 py-2">ご連絡事項</td>
-              <td className="px-3 py-2">
-                <div className="border border-neutral-300 min-h-[140px] p-3 text-sm text-neutral-700 whitespace-pre-wrap">
-                  {(s.note && String(s.note).trim().length>0) ? s.note : null}
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div className="bg-[#E91E63] text-white h-11 flex items-center px-4 text-[15px] font-semibold">確認画面</div>
+        <div className="space-y-4">
+          <div className="border border-[#e5e7eb]">
+            <div className="bg-[#E91E63] text-white h-10 flex items-center px-4 text-[14px] font-semibold">予約メニュー</div>
+            <div className="bg-white p-4 text-[14px]">{menu}</div>
+          </div>
+
+          <div className="border border-[#e5e7eb]">
+            <div className="bg-[#E91E63] text-white h-10 flex items-center px-4 text-[14px] font-semibold">店舗</div>
+            <div className="bg-white p-4 text-[14px]">{storeName}</div>
+          </div>
+
+          <div className="border border-[#e5e7eb]">
+            <div className="bg-[#E91E63] text-white h-10 flex items-center px-4 text-[14px] font-semibold">ご希望日時　第1希望</div>
+            <div className="bg-white p-4 text-[14px] space-y-2">
+              <div className="flex items-center justify-between"><span className="text-[#6b7280]">日付</span><span className="text-[#111827]">{pref1Date}</span></div>
+              <div className="flex items-center justify-between"><span className="text-[#6b7280]">時間帯</span><span className="text-[#111827]">{pref1Slot}</span></div>
+            </div>
+          </div>
+
+          <div className="border border-[#e5e7eb]">
+            <div className="bg-[#E91E63] text-white h-10 flex items-center px-4 text-[14px] font-semibold">ご希望日時　第2希望</div>
+            <div className="bg-white p-4 text-[14px] space-y-2">
+              <div className="flex items-center justify-between"><span className="text-[#6b7280]">日付</span><span className="text-[#111827]">{pref2Date}</span></div>
+              <div className="flex items-center justify-between"><span className="text-[#6b7280]">時間帯</span><span className="text-[#111827]">{pref2Slot}</span></div>
+            </div>
+          </div>
+
+          <div className="border border-[#e5e7eb]">
+            <div className="bg-[#E91E63] text-white h-10 flex items-center px-4 text-[14px] font-semibold">ご希望日時　第3希望</div>
+            <div className="bg-white p-4 text-[14px] space-y-2">
+              <div className="flex items-center justify-between"><span className="text-[#6b7280]">日付</span><span className="text-[#111827]">{pref3Date}</span></div>
+              <div className="flex items-center justify-between"><span className="text-[#6b7280]">時間帯</span><span className="text-[#111827]">{pref3Slot}</span></div>
+            </div>
+          </div>
+
+          <div className="border border-[#e5e7eb]">
+            <div className="bg-[#E91E63] text-white h-10 flex items-center px-4 text-[14px] font-semibold">ご連絡事項</div>
+            <div className="bg-[#F5F5F5] min-h-[160px] border-t border-[#e5e7eb] p-4 text-[14px] whitespace-pre-wrap">{noteText}</div>
+          </div>
+        </div>
         <div className="flex gap-3">
           <Link to="/reserve/form" state={s} className="flex-1 h-14 bg-neutral-200 text-neutral-800 flex items-center justify-center">戻る</Link>
           <button onClick={onSubmit} className="flex-1 h-14 bg-[#E91E63] text-white">送信</button>
