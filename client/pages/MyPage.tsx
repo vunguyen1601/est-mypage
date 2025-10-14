@@ -17,7 +17,7 @@ export default function MyPage() {
           <div className="bg-[#E91E63] text-white h-11 flex items-center px-4 font-semibold">現在のご予約</div>
           <div className="p-4">
             <div className="grid grid-cols-2 gap-y-2 text-sm">
-              <div className="text-neutral-500">日��</div><div>{r.date}</div>
+              <div className="text-neutral-500">日付</div><div>{r.date}</div>
               <div className="text-neutral-500">時間</div><div>{r.time}</div>
               <div className="text-neutral-500">店舗</div><div>{store.name}</div>
               <div className="text-neutral-500">コース</div><div>{r.course}</div>
@@ -28,7 +28,7 @@ export default function MyPage() {
 
         <section className="space-y-3">
           <RadarCard mock={AppData} title={`エルセーヌメソッド（${AppData.metricsLatest?.date || ""}）`} />
-          <a href="/metrics" className="w-full h-12 bg-neutral-200 text-neutral-800 rounded-none flex items-center justify-center">保存変化グ��フを見る</a>
+          <a href="/metrics" className="w-full h-12 bg-neutral-200 text-neutral-800 rounded-none flex items-center justify-center">体系変化グラフを見る</a>
           <a href="#" className="block">
             <div className="w-full aspect-video overflow-hidden">
               <img
