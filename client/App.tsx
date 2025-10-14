@@ -53,7 +53,6 @@ const App = () => (
           <Route path="/profile/done" element={<ProfileDone />} />
 
           <Route path="/reserve/select" element={<ReserveSelect />} />
-          <Route path="/reserve/select-purchase" element={<ReserveSelectPurchase />} />
           <Route path="/reserve/form" element={<ReserveForm />} />
           <Route path="/reserve/confirm" element={<ReserveConfirm />} />
           <Route path="/reserve/done" element={<ReserveDone />} />
@@ -61,8 +60,6 @@ const App = () => (
           <Route path="/reserve/cancelled" element={<ReserveCancelled />} />
 
           <Route path="/metrics" element={<Metrics />} />
-          <Route path="/reservations" element={<Reservations />} />
-          <Route path="/reservations/:id" element={<ReservationsDetail />} />
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
