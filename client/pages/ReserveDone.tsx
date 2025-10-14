@@ -15,7 +15,7 @@ export default function ReserveDone() {
         <div className="p-4 text-sm">この度はお申込みありがとうございます。担当スタッフより改めてご連絡いたします。ご確認のほどよろしくお願いいたします。</div>
       </div>
       <div className="mt-4 p-4 bg-[#EFEFEF]">
-        <div className="text-xl font-bold">{AppData.store.phone}</div>
+        <div className="text-xl font-bold">XXX-XXX-XXXX</div>
         <div className="text-sm">{AppData.store.name}</div>
       </div>
       <Link to="/mypage" className="mt-4 w-full h-12 bg-neutral-200 text-neutral-800 flex items-center justify-center">トップへ戻る</Link>
