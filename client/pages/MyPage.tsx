@@ -10,22 +10,20 @@ export default function MyPage() {
       <div className="space-y-5">
         <div className="flex items-center justify-between">
           <a href="/reserve/select" className="flex-1 h-14 bg-primary text-white rounded-none flex items-center justify-center mr-3">予約する</a>
-          <a href="/reservations" className="flex-1 h-14 bg-primary text-white rounded-none flex items-center justify-center">予約履歴</a>
+          <a href="/reserve/current" className="flex-1 h-14 bg-primary text-white rounded-none flex items-center justify-center">予約履歴</a>
         </div>
 
-        <section className="border border-primary p-4">
-          <h2 className="text-primary font-semibold mb-3">現在のご予約</h2>
-          <div className="grid grid-cols-2 gap-y-2 text-sm">
-            <div className="text-neutral-500">日付</div><div>{r.date}</div>
-            <div className="text-neutral-500">時間</div><div>{r.time}</div>
-            <div className="text-neutral-500">店舗</div><div>{store.name}</div>
-            <div className="text-neutral-500">コース</div><div>{r.course}</div>
+        <section className="border border-neutral-200">
+          <div className="bg-[#E91E63] text-white h-11 flex items-center px-4 font-semibold">現在のご予約</div>
+          <div className="p-4">
+            <div className="grid grid-cols-2 gap-y-2 text-sm">
+              <div className="text-neutral-500">日��</div><div>{r.date}</div>
+              <div className="text-neutral-500">時間</div><div>{r.time}</div>
+              <div className="text-neutral-500">店舗</div><div>{store.name}</div>
+              <div className="text-neutral-500">コース</div><div>{r.course}</div>
+            </div>
+            <a href="/reserve/current" className="mt-4 w-full h-12 bg-neutral-200 text-neutral-800 rounded-none flex items-center justify-center">変更またはキャンセル</a>
           </div>
-          <div className="mt-3 border-t pt-3 text-sm flex items-center justify-between">
-            <div className="text-neutral-500">電話</div>
-            <div className="font-semibold">{store.phone}</div>
-          </div>
-          <a href="/mypage/menu" className="mt-4 w-full h-12 bg-neutral-200 text-neutral-800 rounded-none flex items-center justify-center">変更またはキャンセル</a>
         </section>
 
         <section className="space-y-3">
