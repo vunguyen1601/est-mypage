@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Shell } from "@/components/Shell";
+import { Header } from "@/components/header/Header";
+import { BottomNav } from "@/components/nav/BottomNav";
 import { state, type User } from "@/data/state";
 
 export default function Profile() {
@@ -45,32 +46,36 @@ export default function Profile() {
   ];
 
   return (
-    <Shell>
-      <div className="space-y-6">
-        <div className="bg-primary text-white h-11 flex items-center px-4">お客様情報</div>
-        <section className="border border-neutral-200 divide-y">
-          {rows.map(([k, v]) => (
-            <div key={k} className="flex items-center justify-between px-4 h-14">
-              <div className="text-neutral-500">{k}</div>
-              <div className="ml-6 font-medium text-right break-words max-w-[60%]">{v}</div>
+    <div className="min-h-screen bg-white text-[16px]">
+      <Header />
+      <main className="w-full max-w-[480px] md:max-w-[640px] lg:max-w-[720px] mx-auto px-5 md:px-6 lg:px-8 pb-24 pt-6">
+        <div className="space-y-6">
+          <div className="bg-primary text-white h-11 flex items-center px-4">お客様情報</div>
+          <section className="border border-neutral-200 divide-y">
+            {rows.map(([k, v]) => (
+              <div key={k} className="flex items-center justify-between px-4 h-14">
+                <div className="text-neutral-500">{k}</div>
+                <div className="ml-6 font-medium text-right break-words max-w-[60%]">{v}</div>
+              </div>
+            ))}
+          </section>
+          <section>
+            <div className="max-w-[420px] mx-auto my-4">
+              <div className="bg-[#E91E63] text-white h-11 flex items-center px-4 text-[15px] font-semibold">直近来店履歴（最大5件）</div>
+              <div className="border border-[#E91E63] bg-white p-4 space-y-2">
+                {state.mock.visitsRecent.slice(0, 5).map((v) => (
+                  <div key={v.id} className="text-sm leading-relaxed">
+                    <div className="text-[#444]">{v.date}</div>
+                    <div className="text-[#555]">{v.store} / {v.course}</div>
+                  </div>
+                ))}
+              </div>
             </div>
-          ))}
-        </section>
-        <section>
-          <div className="max-w-[420px] mx-auto my-4">
-            <div className="bg-[#E91E63] text-white h-11 flex items-center px-4 text-[15px] font-semibold">直近来店履歴（最大5件）</div>
-            <div className="border border-[#E91E63] bg-white p-4 space-y-2">
-              {state.mock.visitsRecent.slice(0, 5).map((v) => (
-                <div key={v.id} className="text-sm leading-relaxed">
-                  <div className="text-[#444]">{v.date}</div>
-                  <div className="text-[#555]">{v.store} / {v.course}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        <a href="/profile/edit" className="w-full h-14 bg-neutral-200 text-neutral-800 flex items-center justify-center">変更</a>
-      </div>
-    </Shell>
+          </section>
+          <a href="/profile/edit" className="w-full h-14 bg-neutral-200 text-neutral-800 flex items-center justify-center">変更</a>
+        </div>
+      </main>
+      <BottomNav />
+    </div>
   );
 }
