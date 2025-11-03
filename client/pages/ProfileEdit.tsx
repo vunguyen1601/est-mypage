@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Shell } from "@/components/Shell";
+import { Header } from "@/components/header/Header";
+import { BottomNav } from "@/components/nav/BottomNav";
 import { state, type User } from "@/data/state";
 
 const PREFECTURES = [
@@ -56,30 +57,34 @@ export default function ProfileEdit() {
   };
 
   return (
-    <Shell>
-      <div className="bg-primary text-white h-11 flex items-center px-4">お客様情報変更</div>
-      <form onSubmit={onSave} className="space-y-4 mt-4">
-        <Field label="氏名" value={form.name} onChange={set("name")} />
-        <Field label="氏名(ふりがな)" value={form.furigana} onChange={set("furigana")} />
-        <Field label="郵便番号" value={form.postal} onChange={set("postal")} />
-        <SelectField label="都道府県" value={form.prefecture} onChange={set("prefecture")} options={PREFECTURES} />
-        <Field label="住所(市区番地等)" value={form.address1} onChange={set("address1")} />
-        <Field label="住所(マンション名)" value={form.address2} onChange={set("address2")} />
-        <Field label="電話番号" value={form.phone} onChange={set("phone")} />
-        <Field label="メールアドレス" type="email" value={form.email} onChange={set("email")} />
-        <SelectField label="郵送DM" value={form.postDM} onChange={set("postDM")} options={["有効", "無効"]} />
-        <Field label="パスワード" type="password" value={form.password} onChange={set("password")} />
+    <div className="min-h-screen bg-white text-[16px]">
+      <Header />
+      <main className="w-full max-w-[480px] md:max-w-[640px] lg:max-w-[720px] mx-auto px-5 md:px-6 lg:px-8 pb-24 pt-6">
+        <div className="bg-primary text-white h-11 flex items-center px-4">お客様情報変更</div>
+        <form onSubmit={onSave} className="space-y-4 mt-4">
+          <Field label="氏名" value={form.name} onChange={set("name")} />
+          <Field label="氏名(ふりがな)" value={form.furigana} onChange={set("furigana")} />
+          <Field label="郵便番号" value={form.postal} onChange={set("postal")} />
+          <SelectField label="都道府県" value={form.prefecture} onChange={set("prefecture")} options={PREFECTURES} />
+          <Field label="住所(市区番地等)" value={form.address1} onChange={set("address1")} />
+          <Field label="住所(マンション名)" value={form.address2} onChange={set("address2")} />
+          <Field label="電話番号" value={form.phone} onChange={set("phone")} />
+          <Field label="メールアドレス" type="email" value={form.email} onChange={set("email")} />
+          <SelectField label="郵送DM" value={form.postDM} onChange={set("postDM")} options={["有効", "無効"]} />
+          <Field label="パスワード" type="password" value={form.password} onChange={set("password")} />
 
-        <div className="bg-neutral-100 text-neutral-600 text-sm p-4">
-          <p>住所、電話番号、メールアドレス、郵送DM送信可否、パスワードの変更ができます。 </p>
-          <p><br /></p>
-          <p>氏名やその他情報を変更ご希望の希望の場合、カスタマーセンターまでご連絡ください。 </p>
-          <p>0120-000-000</p>
-        </div>
+          <div className="bg-neutral-100 text-neutral-600 text-sm p-4">
+            <p>住所、電話番号、メールアドレス、郵送DM送信可否、パスワードの変更ができます。 </p>
+            <p><br /></p>
+            <p>氏名やその他情報を変更ご希望の希望の場合、カスタマーセンターまでご連絡ください。 </p>
+            <p>0120-000-000</p>
+          </div>
 
-        <button type="submit" className="mt-4 w-full h-14 bg-neutral-200 text-neutral-800 flex items-center justify-center">変更</button>
-      </form>
-    </Shell>
+          <button type="submit" className="mt-4 w-full h-14 bg-neutral-200 text-neutral-800 flex items-center justify-center">変更</button>
+        </form>
+      </main>
+      <BottomNav />
+    </div>
   );
 }
 
