@@ -31,7 +31,9 @@ export default function ReserveSelect() {
   ];
 
   return (
-    <Shell>
+    <div className="min-h-screen bg-white text-[16px]">
+      <Header />
+      <main className="w-full max-w-[480px] md:max-w-[640px] lg:max-w-[720px] mx-auto px-5 md:px-6 lg:px-8 pb-24 pt-6">
       <div className="max-w-[420px] mx-auto space-y-5">
         <section>
           <div className="bg-white border border-[#E91E63] p-4 space-y-3">
@@ -99,7 +101,9 @@ export default function ReserveSelect() {
           )}
         </section>
       </div>
-    </Shell>
+      </main>
+      <BottomNav />
+    </div>
   );
 }
 
