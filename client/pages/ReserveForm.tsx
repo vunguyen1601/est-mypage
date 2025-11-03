@@ -1,6 +1,7 @@
-import { Shell } from "@/components/Shell";
 import { AppData } from "@/data/appData";
-import { useLocation, useNavigate, Link } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Header } from "@/components/header/Header";
+import { BottomNav } from "@/components/nav/BottomNav";
 import { useState } from "react";
 
 export default function ReserveForm() {
@@ -27,7 +28,9 @@ export default function ReserveForm() {
     navigate("/reserve/confirm", { state: form });
   };
   return (
-    <Shell>
+    <div className="min-h-screen bg-white text-[16px]">
+      <Header />
+      <main className="w-full max-w-[480px] md:max-w-[640px] lg:max-w-[720px] mx-auto px-5 md:px-6 lg:px-8 pb-24 pt-6">
       <div className="max-w-[420px] mx-auto space-y-4">
         <div className="bg-[#E91E63] text-white h-11 flex items-center px-4 text-[15px] font-semibold">ご予約フォーム</div>
 
@@ -60,11 +63,13 @@ export default function ReserveForm() {
           </div>
 
           <div className="flex gap-3">
-            <Link to="/reserve/select" className="flex-1 h-14 bg-neutral-200 text-neutral-800 flex items-center justify-center">戻る</Link>
+            <a href="/reserve/select" className="flex-1 h-14 bg-neutral-200 text-neutral-800 flex items-center justify-center">戻る</a>
             <button type="submit" className="flex-1 h-14 bg-[#E91E63] text-white">送信</button>
           </div>
         </form>
       </div>
-    </Shell>
+      </main>
+      <BottomNav />
+    </div>
   );
 }
