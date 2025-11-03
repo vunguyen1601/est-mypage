@@ -1,5 +1,6 @@
-import { Shell } from "@/components/Shell";
 import { useNavigate } from "react-router-dom";
+import { Header } from "@/components/header/Header";
+import { BottomNav } from "@/components/nav/BottomNav";
 import { useMemo, useState } from "react";
 
 const COURSE_OPTIONS = [
